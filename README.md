@@ -6,7 +6,7 @@
 
 [thesis.tex](thesis.tex)で表紙と文書全体の設定を管理し、本文は`chapters/`内の章別`.tex`を編集する。章節・図の番号はLaTeXが付ける。本文の引用には`\autocite{引用キー}`、相互参照には`\label`と`\ref`を使う。
 
-XeLaTeX、latexmk、Biber、Noto Serif CJK JPが必要。Ubuntuでは`texlive-xetex`、`texlive-lang-chinese`（`xeCJK`に必要なパッケージを含む）、`texlive-latex-extra`、`texlive-fonts-recommended`、`texlive-bibtex-extra`、`latexmk`、`biber`、`fonts-noto-cjk`で揃う。
+公式ビルド環境はmacOS上のTeX64である。`scripts/build_pdf.sh`は`latexmk -lualatex`を使用するため、LuaLaTeX（LuaTeX-jaおよび`luatexja-fontspec`）、latexmk、Biberと、`Hiragino Mincho ProN`・`Hiragino Kaku Gothic ProN`が必要である。Linux等で代替ビルドを行う場合は、必要なLuaLaTeX関連パッケージとNoto CJKフォントを用意し、`thesis.tex`の`\setmainjfont`を`Noto Serif CJK JP`へ、`\setsansjfont`と`\setmonojfont`を`Noto Sans CJK JP`へ置き換える。代替環境ではビルド結果と、フォント差による改行・ページ割りを確認する。
 
 ```bash
 bash scripts/build_pdf.sh
