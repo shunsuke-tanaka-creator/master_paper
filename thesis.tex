@@ -3,9 +3,15 @@
 \usepackage[margin=25mm]{geometry}
 \usepackage{fontspec}
 \usepackage[match,scale=1]{luatexja-fontspec} % 追加：和文の書体連動と現行サイズを維持
-\setmainjfont{Hiragino Mincho ProN} % 追加：和文本文の明朝体
-\setsansjfont{Hiragino Kaku Gothic ProN} % 追加：和文サンセリフを明示
-\setmonojfont{Hiragino Kaku Gothic ProN} % 追加：和文等幅用の書体を維持
+\IfFontExistsTF{Hiragino Mincho ProN}{
+  \setmainjfont{Hiragino Mincho ProN}
+  \setsansjfont{Hiragino Kaku Gothic ProN}
+  \setmonojfont{Hiragino Kaku Gothic ProN}
+}{
+  \setmainjfont{Noto Serif CJK JP}
+  \setsansjfont{Noto Sans CJK JP}
+  \setmonojfont{Noto Sans CJK JP}
+}
 \usepackage{amsmath,amssymb,mathrsfs}
 \usepackage{graphicx}
 \usepackage{titlesec}
@@ -14,6 +20,20 @@
 \AtBeginBibliography{\raggedright}
 \usepackage{xurl}
 \usepackage[unicode,hidelinks]{hyperref}
+
+% 今回の差分だけを着色し、変更理由をPDFの余白の付箋に保存する。
+\usepackage{xcolor,luacolor,lua-ul}
+\definecolor{reviewyellow}{RGB}{255,238,125}
+\newcommand{\ReviewNote}[2][22bp]{%
+  \leavevmode\vadjust{\vbox to 0pt{\kern-\baselineskip
+    \hbox to 0pt{\kern-#1
+      \pdfstringdef\ReviewContents{#2}%
+      \pdfextension annot width 10bp height 10bp depth 0bp
+      { /Subtype /Text /Name /Comment /T (Review) /Contents (\ReviewContents)
+        /C [1 0.78 0.12] /Open false /F 4 }\hss}\vss}}}
+\newcommand{\Review}[2]{\ReviewNote{#1}\highLight[reviewyellow]{#2}}
+\newcommand{\ReviewAfterHeading}[1]{\AddToHookNext{para/begin}{\ReviewNote[45bp]{#1}}}
+\renewcommand{\tablename}{表}
 
 \titleformat{\chapter}[hang]{\normalfont\huge\bfseries}{第\thechapter 章}{1em}{}
 \renewcommand{\contentsname}{目次}
@@ -35,6 +55,14 @@
 \pagenumbering{roman}
 \maketitle
 \pagenumbering{arabic}
+\chapter*{概要}
+\addcontentsline{toc}{chapter}{概要}
+\Review{概要を新設。研究の問いと本人に尋ねる理由を、入力操作の例で示した。}{同じ人が同じ机でキーボードを操作していても、論文を書いているのか、連絡を取っているのかは、打鍵数だけでは分からない。一方で、作業内容や疲労をそのつど尋ねれば、生活の記録自体が負担になる。本研究の目的は、日常の記録から繰り返し現れる場所や行動の候補を取り出し、本人がその意味を確認できる生活状態モデルを構築することである。}
+
+\Review{観測から候補の生成、本人の確認、主観尺度の推定までを処理順に示した。}{研究用キーボードの操作に、参加者が提供に同意した歩数、カレンダーの予定、扉の開閉記録を組み合わせる。5分ごとの観測を、1時間以内の区間、同じ日、複数日にまたがる履歴の順に要約する。得られた特徴から、どこで過ごしていたかと、どのような行動が繰り返されたかを別々に表す。似た記録をまとめて候補を作り、同じ場所・行動かどうかを本人が確認し、名前を付けられるようにする。また、本人が答えた気分・疲労・ストレス・集中度・眠気を用いて、その時点と一日全体の主観状態を推定する。}
+
+\Review{評価計画と現段階で報告できる範囲を示した。}{評価は最大5名が各14日間参加する探索的予備研究として計画した。まず、どの情報を何日間取得できたか、質問にどの程度回答できたかを調べる。そのうえで、モデルが示した場所・行動と本人の確認の一致、および五つの尺度の推定誤差を調べる。本稿ではモデルの実装と評価方法までを報告する。}
+
 \tableofcontents
 
 \input{chapters/01-introduction}
@@ -47,4 +75,3 @@
 
 \printbibliography[heading=bibintoc,title={参考文献}]
 \end{document}
-
