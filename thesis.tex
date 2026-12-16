@@ -24,18 +24,21 @@
 \usepackage[unicode,hidelinks]{hyperref}
 \usepackage[figure]{hypcap} % 図へのリンク先を、図の下のキャプションから図の先頭に移す。
 
-% 今回の差分だけを着色し、変更理由をPDFの余白の付箋に保存する。
+% 主な修正箇所を着色し、変更理由をPDFの余白の付箋に保存する。
 \usepackage{xcolor,luacolor,lua-ul}
 \definecolor{reviewyellow}{RGB}{255,238,125}
-\newcommand{\ReviewNote}[2][22bp]{%
-  \leavevmode\vadjust{\vbox to 0pt{\kern-\baselineskip
+% 付箋の左余白と高さを分けて指定し、本文・見出し・表題の該当行に合わせる。
+\newcommand{\ReviewNoteAt}[3]{%
+  \leavevmode\vadjust{\vbox to 0pt{\kern-#2
     \hbox to 0pt{\kern-#1
-      \pdfstringdef\ReviewContents{#2}%
-      \pdfextension annot width 10bp height 10bp depth 0bp
+      \pdfstringdef\ReviewContents{#3}%
+      \pdfextension annot width 22bp height 16bp depth 6bp
       { /Subtype /Text /Name /Comment /T (Review) /Contents (\ReviewContents)
         /C [1 0.78 0.12] /Open false /F 4 }\hss}\vss}}}
+\newcommand{\ReviewNote}[2][30bp]{\ReviewNoteAt{#1}{1bp}{#2}}
 \newcommand{\Review}[2]{\ReviewNote{#1}\highLight[reviewyellow]{#2}}
-\newcommand{\ReviewAfterHeading}[1]{\AddToHookNext{para/begin}{\ReviewNote[45bp]{#1}}}
+\newcommand{\ReviewAfterHeading}[1]{\AddToHookNext{para/begin}{\ReviewNoteAt{54bp}{\dimexpr\baselineskip+9bp\relax}{#1}}}
+\newcommand{\ReviewAfterCaption}[1]{\ReviewNoteAt{30bp}{\dimexpr\baselineskip-2bp\relax}{#1}}
 \renewcommand{\tablename}{表}
 
 \titleformat{\chapter}[hang]{\normalfont\huge\bfseries}{第\thechapter 章}{1em}{}
