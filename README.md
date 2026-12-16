@@ -2,13 +2,13 @@
 
 研究用キーボードと生活情報による生活状態モデルの修士論文原稿。
 
-[校閲版PDF](thesis.pdf) ／ [手書き注釈の一覧と確認事項](reviews/2026-12-01-author-annotations.md)。今回変更した箇所を黄色で示す。PDFの余白にある付箋を開くと変更理由を読める。
+[校閲版PDF](thesis.pdf) ／ [手書き注釈の一覧と確認事項](reviews/2026-12-01-author-annotations.md)。主な修正箇所を黄色で示す。PDFの余白にある付箋を開くと変更理由を読める。
 
 ## 原稿の編集とPDFの生成
 
 [thesis.tex](thesis.tex)で表紙と文書全体の設定を管理し、本文は`chapters/`内の章別`.tex`を編集する。章節・図の番号はLaTeXが付ける。本文の引用には`\autocite{引用キー}`、相互参照には`\label`と`\ref`を使う。
 
-PDFの生成にはLuaLaTeX、LuaTeX-ja、latexmk、Biber、校閲表示用のlua-ulとluacolorを使用する。macOSではヒラギノを、ヒラギノがない環境ではNoto Serif CJK JPとNoto Sans CJK JPを使用する。フォントによって改行・ページ割りが変わる場合がある。
+PDFの生成にはLuaLaTeX、LuaTeX-ja、latexmk、Biber、作図用のTikZ、図の参照先を調整するhypcap、校閲表示用のlua-ulとluacolorを使用する。macOSではヒラギノを、ヒラギノがない環境ではNoto Serif CJK JPとNoto Sans CJK JPを使用する。フォントによって改行・ページ割りが変わる場合がある。
 
 ```bash
 bash scripts/build_pdf.sh
@@ -18,9 +18,11 @@ bash scripts/build_pdf.sh
 
 ## 論文の主構成と関連PR
 
-**固定24活動分類と独立Task推定の重複をやめ、共有三階層LSTMからPlace・Behavior・現在/日次5尺度を扱う。** Behaviorのカテゴリ数は固定せず、埋め込みのプロトタイプと時間遷移から個人固有の候補を発見する。本人確認と命名を機械の候補生成とは区別する。
+**固定24活動分類と独立Task推定の重複をやめ、共有三階層LSTMからPlace・Behavior・現在/日次5尺度を扱う。** Behaviorのカテゴリ数は固定しない。埋め込みと各候補の代表との類似度で割当て先を求め、候補間の時間遷移は別に記録する。本人確認と命名を機械の候補生成とは区別する。
 
-本READMEは、指定された2026-11-18の統合後を想定した構成を記す。
+第2章では、FSS 2026で比較した直前文の有無と、日常のキーボードで本人に確かめる仕組みを説明する。第6章の「拠点と行動の履歴を用いた日本語入力支援」は未実装の検証案であり、先行研究の実験結果とは区別する。図は `figures/` のTikZファイルで編集できる。
+
+以下は2026-11-18時点の統合履歴である。
 
 - サーバー実装: [switch_bot_python #9](https://github.com/shunsuke-tanaka-creator/switch_bot_python/pull/9)は2026-11-18に`main`へマージ済みである。
 - iOSアプリ互換性: [communication-keyboard #8](https://github.com/shunsuke-tanaka-creator/communication-keyboard/pull/8)は2026-11-18に`main`へマージ済みである。
@@ -49,7 +51,7 @@ bash scripts/build_pdf.sh
 | 三階層LSTM | 一つの共有エンコーダ、入力98・隠れ48 | 24活動と現在/日次5尺度 |
 | Place / Behavior | 独立した各32次元射影と本人確認ID | 独立ContextLSTMのplace/task |
 | パターンマップ | DiscoveryMap、訓練側で構築し推論時は固定 | 生観測GrowingMap |
-| 24活動 | 事後の説明注釈・旧分類器の比較 | 固定分類の教師と出力 |
+| 24種類の活動 | 活動の選択回答は尺度回答の集計と行動候補の説明に使う。確認した行動IDに任意で付ける分類は表示用で、学習や推定には使わない。 | 固定分類の教師と出力 |
 | 5尺度 | 回答済み座標のHuber損失、支持不足は非表示 | 旧個人履歴条件付け・暫定値の経路 |
 | SSL | 再構成・将来予測と教師損失の同時学習 | 独立した事前学習実験 |
 | 個人適応 | 個人の観測・確認による表現とID | 部分プーリング・prequentialは独立比較 |

@@ -1,0 +1,68 @@
+% FSS発表スライドの試作3案。候補とキーの配置を示し、OSのアイコンは省略する。
+\begin{tikzpicture}[
+  x=1mm,y=1mm,inner sep=0pt,outer sep=0pt,
+  font=\sffamily\small,
+  fss panel/.style={rounded corners=1.7mm,draw=black!55,fill=black!5,line width=.45pt},
+  fss cap/.style={font=\sffamily\small\bfseries},
+  fss key/.style={draw=black!45,fill=white,rounded corners=.8mm,line width=.35pt,
+    minimum width=8mm,minimum height=7mm},
+  fss cand/.style={fss key,minimum height=5.5mm,font=\sffamily\fontsize{7.5pt}{8pt}\selectfont},
+  fss fn/.style={fss key,font=\sffamily\footnotesize,fill=black!11}
+]
+  % A：五つの母音を横一列に並べ、上段を候補欄にする。
+  \node[fss cap] at (32,52) {A　横一列};
+  \draw[fss panel] (0,13) rectangle (64,43);
+  \node[fss cand,minimum width=14mm] at (8.5,38.4) {いえおえう};
+  \node[fss cand,minimum width=12mm] at (22.5,38.4) {家を出る};
+  \node[fss cand,minimum width=17mm] at (38,38.4) {見て取れる？};
+  \node[fss cand,minimum width=15mm] at (55,38.4) {家を出る？};
+  \foreach \x/\k in {7.6/あ,19.8/い,32/う,44.2/え,56.4/お}{
+    \node[fss key,minimum width=11.1mm,minimum height=8mm] at (\x,30.3) {\k};
+  }
+  \foreach \x/\k in {6.6/ん,16.8/ー,27/、,37.2/。}{
+    \node[fss key,minimum width=9.1mm] at (\x,21.5) {\k};
+  }
+  \node[fss fn,minimum width=9.1mm] at (47.4,21.5) {確定};
+  \node[fss fn,minimum width=9.1mm] at (57.6,21.5) {削除};
+
+  % B：候補を縦に並べ、右端の2列に各キーを置く。
+  \node[fss cap] at (80,52) {B　右寄せ};
+  \draw[fss panel] (68.5,0) rectangle (91.5,48);
+  \foreach \y/\k in {44/いえおえう,39/家を出る,34/見て取れる？,29/家を出る？}{
+    \node[fss cand,minimum height=4.4mm,minimum width=19.5mm] at (80,\y) {\k};
+  }
+  \foreach \y/\v/\k in {24/あ/ん,19.9/い/ー,15.8/う/、,11.7/え/。,7.6/お/確定}{
+    \node[fss key,minimum width=9.3mm,minimum height=3.7mm,font=\sffamily\footnotesize]
+      at (74.9,\y) {\v};
+    \node[fss key,minimum width=9.3mm,minimum height=3.7mm,font=\sffamily\footnotesize]
+      at (85.1,\y) {\k};
+  }
+  \node[fss fn,minimum width=19.5mm,minimum height=3.7mm] at (80,3.3) {削除};
+
+  % C：中心の「あ」と上下左右の母音。元の画面には読点キーが2個ある。
+  \node[fss cap] at (127,52) {C　十字};
+  \draw[fss panel] (96,6) rectangle (158,47);
+  \node[fss key,minimum width=57mm,minimum height=5mm,
+    font=\sffamily\footnotesize,text=black!65] at (127,42.8) {入力欄};
+  \node[fss key,minimum width=9mm,minimum height=6.5mm] at (127,28.5) {あ};
+  \foreach \y/\flip/\k in {35.9/1/う,21.1/-1/お}{
+    \begin{scope}[shift={(127,\y)},yscale=\flip]
+      \draw[draw=black!45,fill=white,rounded corners=.65mm,line width=.35pt]
+        (-4.5,3) -- (4.5,3) -- (4.5,-2.2) -- (0,-3.6) -- (-4.5,-2.2) -- cycle;
+    \end{scope}
+    \node at (127,\y) {\k};
+  }
+  \foreach \x/\flip/\k in {117/1/い,137/-1/え}{
+    \begin{scope}[shift={(\x,28.5)},xscale=\flip]
+      \draw[draw=black!45,fill=white,rounded corners=.65mm,line width=.35pt]
+        (-4.5,3.25) -- (3.2,3.25) -- (4.7,0) -- (3.2,-3.25) -- (-4.5,-3.25) -- cycle;
+    \end{scope}
+    \node at (\x,28.5) {\k};
+  }
+  \foreach \x/\k in {101.5/ん,110/ー,118.5/、,127/、,135.5/。}{
+    \node[fss key,minimum width=7.6mm,minimum height=6.6mm] at (\x,12.2) {\k};
+  }
+  \foreach \x/\k in {144/確定,152.5/削除}{
+    \node[fss fn,minimum width=7.6mm,minimum height=6.6mm] at (\x,12.2) {\k};
+  }
+\end{tikzpicture}

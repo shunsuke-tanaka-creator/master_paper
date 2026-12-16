@@ -1,0 +1,34 @@
+% 上段はデータの作成と学習。下段では正解文を渡さず、母音列を直接入力する。
+\begin{tikzpicture}[
+  x=1mm,y=1mm,font=\sffamily\small,
+  fss box/.style={draw=black!75,line width=.5pt,rounded corners=1mm,
+    align=center,inner sep=1.2mm},
+  fss source/.style={fss box,minimum width=40mm,minimum height=8mm},
+  fss model/.style={fss box,minimum width=46mm,minimum height=17mm,fill=black!5},
+  fss arrow/.style={-{Stealth[length=2mm,width=1.5mm]},line width=.55pt},
+  fss tag/.style={font=\sffamily\small\bfseries,anchor=west,inner sep=0pt}
+]
+  \node[fss tag] at (0,57) {学習時};
+  \node[fss source] (cold) at (22,49) {寒い（さむい）};
+  \node[fss source] (hot) at (22,39.5) {暑い（あつい）};
+  \node[fss box,minimum width=39mm,minimum height=17.5mm] (vowel) at (71,44.25)
+    {母音化 \(v=f_{\mathrm{vowel}}(x)\)\\[1mm]どちらも \(\mathtt{a\ u\ i}\)};
+  \draw[fss arrow] (cold.east) -- (vowel.west |- cold);
+  \draw[fss arrow] (hot.east) -- (vowel.west |- hot);
+  \node[fss model,minimum width=55mm] (train) at (128,44.25)
+    {母音列と任意の直前文から\\元の文を生成するように\\LoRAで追加学習};
+  \draw[fss arrow] (vowel.east) -- (train.west);
+
+  \draw[black!40,line width=.4pt] (0,31.5) -- (158,31.5);
+  \node[fss tag] at (0,28) {入力時};
+  \node[fss source,minimum width=45mm] (input) at (23,21) {母音列 \(v\)　\(\mathtt{a\ u\ i}\)};
+  \node[fss source,minimum width=45mm,minimum height=12.5mm] (prev) at (23,8)
+    {直前文 \(c\)（任意）\\[-.2mm]\footnotesize 日差しを浴びて汗が出た。};
+  \node[fss model,minimum width=52mm,minimum height=21mm] (infer) at (81,13.5)
+    {学習済み言語モデル\\[.8mm]\(P_\theta(y\mid v,c)\)\\[.8mm]ビーム探索・重複除去};
+  \draw[fss arrow] (input.east) -- (infer.west |- input);
+  \draw[fss arrow] (prev.east) -- (infer.west |- prev);
+  \node[fss box,minimum width=38mm] (rank) at (137.5,13.5)
+    {\textbf{候補の例}\\1位　暑い\\2位　熱い\\3位　厚い\\4位　痒い};
+  \draw[fss arrow] (infer.east) -- (rank.west);
+\end{tikzpicture}

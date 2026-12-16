@@ -1,0 +1,37 @@
+% 左はキーボードでの操作、右は研究用アプリ「生活の気づき」の同じ質問。
+% 画面の日時は説明用であり、実際の記録からは転記しない。
+\begin{tikzpicture}[
+  x=1mm,y=1mm,font=\sffamily\small,inner sep=0pt,
+  fss head/.style={font=\sffamily\small\bfseries},
+  fss step/.style={draw=black!70,rounded corners=1mm,line width=.5pt,
+    minimum height=13mm,minimum width=54mm,align=center},
+  fss button/.style={draw=black!40,rounded corners=2.2mm,line width=.4pt,
+    minimum height=7mm,minimum width=89mm,fill=black!5},
+  fss arrow/.style={-{Stealth[length=2mm,width=1.5mm]},line width=.55pt}
+]
+  \node[fss head] at (28,83) {キーボードでの操作};
+  \node[fss step] (type) at (28,69.5) {普段のアプリで\\文字を入力する};
+  \node[fss step,fill=black!5] (prompt) at (28,48.5)
+    {質問の表示時だけ\\キーが選択肢に替わる};
+  \node[fss step,fill=black!5] (answer) at (28,27.5)
+    {回答を選ぶか\\「あとで」を押す};
+  \node[fss step] (return) at (28,6.5) {元のキーに戻り\\入力を続ける};
+  \draw[fss arrow] (type) -- (prompt);
+  \draw[fss arrow] (prompt) -- (answer);
+  \draw[fss arrow] (answer) -- (return);
+
+  \node[fss head] at (110,83) {同じ質問を研究用アプリで開いた例};
+  \begin{scope}[shift={(62,0)}]
+    \draw[black!65,line width=.55pt,rounded corners=2.5mm] (0,0) rectangle (96,76);
+    \node[fss head,anchor=west] at (4,70.5) {今いる拠点はどれですか？};
+    \node[anchor=west,align=left,font=\sffamily\footnotesize] at (4,62.5)
+      {作業が変わっただけなら同じ拠点です。\\
+       説明から判断できなければ『わからない』を選んでください。};
+    \node[fss button] at (48,51.5) {前回4月6日の10時に確認した拠点};
+    \node[fss button] at (48,42.5) {4月9日の14時ごろの記録に似た拠点候補（未確認）};
+    \node[fss button] at (48,33.5) {新しい拠点};
+    \node[fss button] at (48,24.5) {わからない};
+    \node[fss button] at (48,15.5) {移動中};
+    \node[fss button,fill=white] at (48,6.5) {あとで};
+  \end{scope}
+\end{tikzpicture}
