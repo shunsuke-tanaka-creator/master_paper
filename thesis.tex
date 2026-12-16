@@ -14,12 +14,15 @@
 }
 \usepackage{amsmath,amssymb,mathrsfs}
 \usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \usepackage{titlesec}
 \usepackage[backend=biber,style=authoryear,sorting=nyt,maxcitenames=3,maxbibnames=6]{biblatex}
 \addbibresource{references.bib}
 \AtBeginBibliography{\raggedright}
 \usepackage{xurl}
 \usepackage[unicode,hidelinks]{hyperref}
+\usepackage[figure]{hypcap} % 図へのリンク先を、図の下のキャプションから図の先頭に移す。
 
 % 今回の差分だけを着色し、変更理由をPDFの余白の付箋に保存する。
 \usepackage{xcolor,luacolor,lua-ul}
@@ -64,7 +67,10 @@
 
 \Review{評価計画と現段階で報告できる範囲を示した。}{評価は最大5名が各14日間参加する探索的予備研究として計画した。まず、どの情報を何日間取得できたか、質問にどの程度回答できたかを調べる。そのうえで、モデルが示した場所・行動と本人の確認の一致、および五つの尺度の推定誤差を調べる。本稿ではモデルの実装と評価方法までを報告する。}
 
-\tableofcontents
+\begingroup
+  \linespread{0.95}\selectfont
+  \tableofcontents
+\endgroup
 
 \input{chapters/01-introduction}
 \input{chapters/02-related-work}

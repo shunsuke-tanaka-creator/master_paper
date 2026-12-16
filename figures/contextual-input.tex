@@ -1,0 +1,35 @@
+% 既存の二つの処理は独立。破線は提案する接続と並べ替えであり、実測結果ではない。
+\begin{tikzpicture}[
+  x=1mm,y=1mm,font=\sffamily\small,
+  fss box/.style={draw=black!75,line width=.5pt,rounded corners=1mm,
+    minimum height=15mm,inner sep=1mm,align=center},
+  fss arrow/.style={-{Stealth[length=2mm,width=1.5mm]},line width=.55pt},
+  fss proposed/.style={densely dashed},
+  fss head/.style={anchor=west,font=\sffamily\small\bfseries,inner sep=0pt}
+]
+  \node[fss head] at (0,55) {本研究の生活状態モデル};
+  \node[fss box,minimum width=42mm] (history) at (21.5,43)
+    {入力前までの打鍵・\\確定文・生活情報};
+  \node[fss box,minimum width=45mm] (state) at (71.5,43)
+    {本人の履歴に基づく\\拠点と行動の推定};
+  \draw[fss arrow] (history.east) -- (state.west);
+  \node[fss head] at (0,24) {先行研究の母音IME};
+  \node[fss box,minimum width=42mm] (input) at (21.5,12)
+    {母音列 \(\mathtt{i\ o\ u}\)\\直前文なし};
+  \node[fss box,minimum width=45mm] (cands) at (71.5,12)
+    {候補文の生成\\「資料」「行こう」など};
+  \draw[fss arrow] (input.east) -- (cands.west);
+
+  \node[fss head] at (105,55) {今後の検証案};
+  \draw[fss proposed,rounded corners=1.4mm,line width=.65pt,fill=black!4]
+    (105,2) rectangle (158,50.5);
+  \node[align=center] at (131.5,41)
+    {同じ拠点・行動の組で\\本人が過去に選んだ\\候補を上位に移す};
+  \draw[fss proposed,fss arrow] (state.east) -- (105,43);
+  \draw[fss proposed,fss arrow,rounded corners=.9mm] (cands.east) -- (99.5,12) |- (105,36.5);
+  \draw[black!45] (108,31.5) -- (155,31.5);
+  \node[align=center] at (131.5,24)
+    {資料の作成中なら\\「資料」を先に};
+  \node[align=center] at (131.5,10)
+    {外出の相談中なら\\「行こう」を先に};
+\end{tikzpicture}

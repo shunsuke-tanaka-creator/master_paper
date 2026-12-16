@@ -8,7 +8,7 @@
 
 [thesis.tex](thesis.tex)で表紙と文書全体の設定を管理し、本文は`chapters/`内の章別`.tex`を編集する。章節・図の番号はLaTeXが付ける。本文の引用には`\autocite{引用キー}`、相互参照には`\label`と`\ref`を使う。
 
-PDFの生成にはLuaLaTeX、LuaTeX-ja、latexmk、Biber、校閲表示用のlua-ulとluacolorを使用する。macOSではヒラギノを、ヒラギノがない環境ではNoto Serif CJK JPとNoto Sans CJK JPを使用する。フォントによって改行・ページ割りが変わる場合がある。
+PDFの生成にはLuaLaTeX、LuaTeX-ja、latexmk、Biber、作図用のTikZ、図の参照先を調整するhypcap、校閲表示用のlua-ulとluacolorを使用する。macOSではヒラギノを、ヒラギノがない環境ではNoto Serif CJK JPとNoto Sans CJK JPを使用する。フォントによって改行・ページ割りが変わる場合がある。
 
 ```bash
 bash scripts/build_pdf.sh
