@@ -36,6 +36,7 @@
       { /Subtype /Text /Name /Comment /T (Review) /Contents (\ReviewContents)
         /C [1 0.78 0.12] /Open false /F 4 }\hss}\vss}}}
 \newcommand{\ReviewNote}[2][30bp]{\ReviewNoteAt{#1}{1bp}{#2}}
+\newcommand{\ReviewPlain}[1]{\leavevmode#1}
 \newcommand{\Review}[2]{\ReviewNote{#1}\highLight[reviewyellow]{#2}}
 \newcommand{\ReviewAfterHeading}[1]{\AddToHookNext{para/begin}{\ReviewNoteAt{54bp}{\dimexpr\baselineskip+9bp\relax}{#1}}}
 \newcommand{\ReviewAfterCaption}[1]{\ReviewNoteAt{30bp}{\dimexpr\baselineskip-2bp\relax}{#1}}
@@ -64,11 +65,11 @@
 \pagenumbering{arabic}
 \chapter*{概要}
 \addcontentsline{toc}{chapter}{概要}
-\Review{概要を新設。研究の問いと本人に尋ねる理由を、入力操作の例で示した。}{同じ人が同じ机でキーボードを操作していても、論文を書いているのか、連絡を取っているのかは、打鍵数だけでは分からない。一方で、作業内容や疲労をそのつど尋ねれば、生活の記録自体が負担になる。本研究の目的は、日常の記録から繰り返し現れる場所や行動の候補を取り出し、本人がその意味を確認できる生活状態モデルを構築することである。}
+\ReviewPlain{同じ人が同じ机でキーボードを操作していても、論文を書いているのか、連絡を取っているのかは、打鍵数だけでは分からない。一方で、作業内容や疲労をそのつど尋ねれば、生活の記録自体が負担になる。本研究の目的は、日常の記録から繰り返し現れる場所や行動の候補を取り出し、本人がその意味を確認できる生活状態モデルを構築することである。}
 
-\Review{観測から候補の生成、本人の確認、主観尺度の推定までを処理順に示した。}{研究用キーボードの操作に、参加者が提供に同意した歩数、カレンダーの予定、扉の開閉記録を組み合わせる。5分ごとの観測を、1時間以内の区間、同じ日、複数日にまたがる履歴の順に要約する。得られた特徴から、どこで過ごしていたかと、どのような行動が繰り返されたかを別々に表す。似た記録をまとめて候補を作り、同じ場所・行動かどうかを本人が確認し、名前を付けられるようにする。また、本人が答えた気分・疲労・ストレス・集中度・眠気を用いて、その時点と一日全体の主観状態を推定する。}
+\ReviewPlain{研究用キーボードの操作に、参加者が提供に同意した歩数、カレンダーの予定、扉の開閉記録を組み合わせる。5分ごとの観測を、1時間以内の区間、同じ日、複数日にまたがる履歴の順に要約する。得られた特徴から、どこで過ごしていたかと、どのような行動が繰り返されたかを別々に表す。似た記録をまとめて候補を作り、同じ場所・行動かどうかを本人が確認し、名前を付けられるようにする。また、本人が答えた気分・疲労・ストレス・集中度・眠気を用いて、その時点と一日全体の主観状態を推定する。}
 
-\Review{評価計画と現段階で報告できる範囲を示した。}{評価は最大5名が各14日間参加する探索的予備研究として計画した。まず、どの情報を何日間取得できたか、質問にどの程度回答できたかを調べる。そのうえで、モデルが示した場所・行動と本人の確認の一致、および五つの尺度の推定誤差を調べる。本稿ではモデルの実装と評価方法までを報告する。}
+\ReviewPlain{評価は最大5名が各14日間参加する探索的予備研究として計画した。まず、どの情報を何日間取得できたか、質問にどの程度回答できたかを調べる。そのうえで、モデルが示した場所・行動と本人の確認の一致、および五つの尺度の推定誤差を調べる。本稿ではモデルの実装と評価方法までを報告する。}
 
 \begingroup
   \linespread{0.95}\selectfont
@@ -84,4 +85,23 @@
 \input{chapters/07-acknowledgements}
 
 \printbibliography[heading=bibintoc,title={参考文献}]
+\appendix
+\chapter{FSS発表時の資料}
+第2章で述べた母音入力の試作画面と、文脈を使った候補生成の説明に対応する発表資料を示す。図中の候補順位は説明用の例であり、実測結果は第2章の表に示した。
+
+\begin{figure}[!htbp]
+ \centering
+ \includegraphics[height=.36\textheight,width=\linewidth,keepaspectratio]{figures/original-1.png}
+ \caption{母音キーボードの試作三案（発表資料の原画像）。}
+\end{figure}
+\begin{figure}[!htbp]
+ \centering
+ \includegraphics[height=.36\textheight,width=\linewidth,keepaspectratio]{figures/original-6.png}
+ \caption{異なる日本語が同じ母音列になる例（発表資料の原画像）。}
+\end{figure}
+\begin{figure}[!htbp]
+ \centering
+ \includegraphics[height=.52\textheight,width=\linewidth,keepaspectratio]{figures/original-5.png}
+ \caption{直前の文脈を用いる候補生成の説明（発表資料の原画像）。}
+\end{figure}
 \end{document}
