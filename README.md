@@ -8,13 +8,14 @@
 
 [thesis.tex](thesis.tex)で表紙と文書全体の設定を管理し、本文は`chapters/`内の章別`.tex`を編集する。章節・図の番号はLaTeXが付ける。本文の引用には`\autocite{引用キー}`、相互参照には`\label`と`\ref`を使う。
 
-PDFの生成にはLuaLaTeX、LuaTeX-ja、latexmk、Biber、作図用のTikZ、図の参照先を調整するhypcap、校閲表示用のlua-ulとluacolorを使用する。macOSではヒラギノを、ヒラギノがない環境ではNoto Serif CJK JPとNoto Sans CJK JPを使用する。フォントによって改行・ページ割りが変わる場合がある。
+PDFの生成にはLuaLaTeX、LuaTeX-ja、latexmk、Biber、作図用のTikZ、図の参照先を調整するhypcap、校閲表示用のlua-ulとluacolorを使用する。余白の付箋を標準PDFノートに変換するため、Python 3とPyMuPDFも必要である。macOSではヒラギノを、ヒラギノがない環境ではNoto Serif CJK JPとNoto Sans CJK JPを使用する。フォントによって改行・ページ割りが変わる場合がある。
 
 ```bash
+python3 -m pip install PyMuPDF==1.26.6
 bash scripts/build_pdf.sh
 ```
 
-生成先は`build/thesis.pdf`。`sample/`には過去の版を収録している。
+生成先は`build/thesis.pdf`。組版後に付箋を標準PDFノート（Text / Note / Popup）へ変換し、コメント本文・作者・該当ページを保持する。`sample/`には過去の版を収録している。
 
 ## 論文の主構成と関連PR
 
@@ -42,13 +43,13 @@ bash scripts/build_pdf.sh
 - [謝辞](chapters/07-acknowledgements.tex)
 - [参考文献](references.bib)
 
-提案方式における候補の割当てと追加は第2章2.3.2–2.3.3、計算式は第4章で示す。従来方式は、評価の比較条件を理解するために必要な範囲で記載する。
+提案方式における候補の割当てと追加は第2章2.3.2–2.3.3、計算式は第4章で示す。旧実装は互換性を説明するために必要な範囲で記載する。実験1の比較方式は単一LSTM、重み共有型LSTM、独立三階層LSTMであり、旧実装そのものを指すわけではない。
 
 ## モデルの役割
 
-| 要素 | 提案構成 | 従来・比較構成 |
+| 要素 | 現行の提案構成 | 旧実装・別途の検討案 |
 | --- | --- | --- |
-| 三階層LSTM | 一つの共有エンコーダ、入力98・隠れ48 | 24活動と現在/日次5尺度 |
+| 三階層LSTM | 各推定対象で共有するエンコーダ（時間尺度ごとのLSTM重みは独立）、入力98・隠れ48 | 24活動と現在/日次5尺度 |
 | Place / Behavior | 独立した各32次元射影と本人確認ID | 独立ContextLSTMのplace/task |
 | パターンマップ | DiscoveryMap、訓練側で構築し推論時は固定 | 生観測GrowingMap |
 | 24種類の活動 | 活動の選択回答は尺度回答の集計と行動候補の説明に使う。確認した行動IDに任意で付ける分類は表示用で、学習や推定には使わない。 | 固定分類の教師と出力 |
@@ -60,7 +61,7 @@ bash scripts/build_pdf.sh
 
 文章特徴は共通のLocalEncoderで生成する。主条件はローカルSentenceTransformerの`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`であり、384次元の出力を固定射影で32次元化する。新方式のCLIでは`--text-model`による明示指定が必要で、未指定の文字n-gram経路は比較条件として区別する。入力原文を外部AIサービスへ送信しない。
 
-従来の基本モデルの版は`hierarchical-v2-received-cutoff`、独立ContextLSTMの版は`behavior-context-v2-received-cutoff`である。独立ContextLSTMの隠れ次元24は、提案する共有エンコーダの隠れ次元48とは区別する。GPSによる拠点推定は用いない。
+旧基本モデルの版は`hierarchical-v2-received-cutoff`、独立ContextLSTMの版は`behavior-context-v2-received-cutoff`である。独立ContextLSTMの隠れ次元24は、提案する共有エンコーダの隠れ次元48とは区別する。GPSによる拠点推定は用いない。
 
 補助的な「普段との差」の処理には、入力訂正率の`typing_change`、過去56日の`conditional`、過去84日の`weekday_trends`がある。訂正率は日単位に集約し、1日50 inserts以上を有効日、基準を暫定3日・正式5日、閾値を99パーセンタイルと0.02の大きい方とする。これらは共有エンコーダによる推定とは別の処理であり、新状態に基づく運動提案の有効性を示すものではない。
 
