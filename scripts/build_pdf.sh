@@ -13,5 +13,6 @@ cp -R chapters figures "$work_dir/"
   cd "$work_dir"
   latexmk -norc -lualatex -interaction=nonstopmode -halt-on-error -file-line-error thesis.tex
 )
-mv -f -- "$work_dir/thesis.pdf" build/thesis.pdf
+python3 scripts/normalize_review_notes.py "$work_dir/thesis.pdf" "$work_dir/thesis-notes.pdf"
+mv -f -- "$work_dir/thesis-notes.pdf" build/thesis.pdf
 printf '%s\n' 'OK: build/thesis.pdf'

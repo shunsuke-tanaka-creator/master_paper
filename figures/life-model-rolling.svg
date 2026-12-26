@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2300" height="1180" viewBox="0 0 2300 1180">
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12Z" fill="#242424"/></marker></defs>
+<rect width="2300" height="1180" fill="white"/>
+<style>text{font-family:'Noto Sans CJK JP',sans-serif;fill:#171717;}</style>
+<text x="1150" y="60" font-size="43" font-weight="700" text-anchor="middle">マルチモーダルデータと主観情報を用いた生活行動モデル</text>
+<text x="1150" y="102" font-size="24" font-weight="400" text-anchor="middle">各推論時刻を右端とする移動窓  |  Micro 60分・Meso 24時間・Macro 28日</text>
+<rect x="65" y="148" width="300" height="66" fill="white" stroke="#242424" stroke-width="2.7"/>
+<text x="215.0" y="189.28" font-size="23" font-weight="700" text-anchor="middle">キーボード確定文章</text>
+<rect x="65" y="251" width="300" height="80" fill="white" stroke="#242424" stroke-width="2.7"/>
+<text x="215.0" y="287.22" font-size="27" font-weight="700" text-anchor="middle">Embedding</text>
+<text x="215.0" y="314.22" font-size="21" font-weight="400" text-anchor="middle">Sentence Transformer</text>
+<polyline points="215,214 215,251" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="420" y="148" width="638" height="66" fill="white" stroke="#242424" stroke-width="2.7"/>
+<text x="739.0" y="190.36" font-size="26" font-weight="700" text-anchor="middle">打鍵・歩数・扉・バッテリー・予定・時刻</text>
+<rect x="420" y="251" width="300" height="80" fill="white" stroke="#242424" stroke-width="2.7"/>
+<text x="570.0" y="286.22" font-size="27" font-weight="700" text-anchor="middle">観測特徴</text>
+<text x="570.0" y="315.22" font-size="23" font-weight="400" text-anchor="middle">33 次元</text>
+<rect x="758" y="251" width="300" height="80" fill="white" stroke="#242424" stroke-width="2.7"/>
+<text x="908.0" y="286.22" font-size="27" font-weight="700" text-anchor="middle">存在マスク</text>
+<text x="908.0" y="315.22" font-size="23" font-weight="400" text-anchor="middle">33 次元（観測の有無）</text>
+<polyline points="739,214 739,232 570,232 570,251" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="739,232 908,232 908,251" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="739" cy="232" r="5" fill="#242424"/>
+<rect x="65" y="369" width="993" height="67" fill="#f5f5f5" stroke="#242424" stroke-width="2.7"/>
+<text x="561.5" y="411.86" font-size="26" font-weight="700" text-anchor="middle">結合  x = 観測特徴 33 ＋ 存在マスク 33 ＋ 文章特徴 32 ＝ 98次元</text>
+<polyline points="215,331 215,369" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="283" y="356" font-size="22" font-weight="400" text-anchor="middle">32</text>
+<polyline points="570,331 570,369" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="908,331 908,369" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="65" y="486" width="575" height="126" fill="#eeeeee" stroke="#242424" stroke-width="2.7"/>
+<text x="352.5" y="531.88" font-size="33" font-weight="700" text-anchor="middle">LSTM Micro</text>
+<text x="352.5" y="560.88" font-size="23" font-weight="400" text-anchor="middle">12 × 98（5分 × 12）→ 48</text>
+<text x="352.5" y="589.88" font-size="23" font-weight="400" text-anchor="middle">24時間内の1時間表現を24個生成</text>
+<polyline points="352,436 352,486" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="65" y="685" width="575" height="116" fill="#eeeeee" stroke="#242424" stroke-width="2.7"/>
+<text x="352.5" y="725.88" font-size="33" font-weight="700" text-anchor="middle">LSTM Meso</text>
+<text x="352.5" y="754.88" font-size="23" font-weight="400" text-anchor="middle">24 × 48（1時間 × 24）→ 48</text>
+<text x="352.5" y="783.88" font-size="23" font-weight="400" text-anchor="middle">最新24時間の表現 q</text>
+<polyline points="352,612 352,685" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="426" y="655" font-size="22" font-weight="400" text-anchor="middle">24 × 48</text>
+<rect x="65" y="855" width="575" height="76" fill="white" stroke="#242424" stroke-width="2.7"/>
+<text x="352.5" y="889.22" font-size="27" font-weight="700" text-anchor="middle">時系列結合   28 × 48</text>
+<text x="352.5" y="916.22" font-size="21" font-weight="400" text-anchor="middle">先行27日分 ＋ 最新24時間の q</text>
+<polyline points="352,801 352,855" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="700" y="847" width="400" height="92" fill="white" stroke="#242424" stroke-width="2.7"/>
+<text x="900.0" y="888.0" font-size="25" font-weight="700" text-anchor="middle">先行27日分の観測集約</text>
+<text x="900.0" y="916.0" font-size="22" font-weight="400" text-anchor="middle">27 × 98 → 線形射影 → 27 × 48</text>
+<polyline points="700,893 640,893" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="65" y="979" width="575" height="116" fill="#eeeeee" stroke="#242424" stroke-width="2.7"/>
+<text x="352.5" y="1019.88" font-size="33" font-weight="700" text-anchor="middle">LSTM Macro</text>
+<text x="352.5" y="1048.88" font-size="23" font-weight="400" text-anchor="middle">28 × 48（24時間 × 28）→ 48</text>
+<text x="352.5" y="1077.88" font-size="23" font-weight="400" text-anchor="middle">最新28日間の表現 H</text>
+<polyline points="352,931 352,979" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1210" y="486" width="370" height="126" fill="#eeeeee" stroke="#242424" stroke-width="2.7"/>
+<text x="1395.0" y="531.16" font-size="31" font-weight="700" text-anchor="middle">現在状態の融合 C</text>
+<text x="1395.0" y="560.16" font-size="23" font-weight="400" text-anchor="middle">[w ; D ; H]  144 → 48</text>
+<text x="1395.0" y="589.16" font-size="23" font-weight="400" text-anchor="middle">Linear + tanh</text>
+<rect x="1210" y="702" width="370" height="116" fill="#eeeeee" stroke="#242424" stroke-width="2.7"/>
+<text x="1395.0" y="741.8" font-size="30" font-weight="700" text-anchor="middle">日次状態の融合 D</text>
+<text x="1395.0" y="770.8" font-size="23" font-weight="400" text-anchor="middle">[q ; H]  96 → 48</text>
+<text x="1395.0" y="799.8" font-size="23" font-weight="400" text-anchor="middle">Linear + tanh</text>
+<polyline points="640,535 1210,535" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="898" y="520" font-size="22" font-weight="400" text-anchor="middle">最新1時間の表現 w（48）</text>
+<polyline points="640,735 1210,735" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="864" y="718" font-size="22" font-weight="400" text-anchor="middle">q（48）</text>
+<polyline points="1395,702 1395,612" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1475" y="664" font-size="22" font-weight="400" text-anchor="middle">D（48）</text>
+<polyline points="640,1036 1158,1036 1158,578 1210,578" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="1158,781 1210,781" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="1158" cy="781" r="5" fill="#242424"/>
+<text x="856" y="1019" font-size="22" font-weight="400" text-anchor="middle">H（48）</text>
+<polyline points="1144,735 1172,735" fill="none" stroke="white" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="640,735 1210,735" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1645" y="462" width="302" height="89" fill="white" stroke="#242424" stroke-width="2.7"/>
+<text x="1796.0" y="503.72" font-size="27" font-weight="700" text-anchor="middle">Place 射影</text>
+<text x="1796.0" y="528.72" font-size="19" font-weight="400" text-anchor="middle">48 → 32  /  tanh・L2正規化</text>
+<rect x="1645" y="583" width="302" height="89" fill="white" stroke="#242424" stroke-width="2.7"/>
+<text x="1796.0" y="624.36" font-size="26" font-weight="700" text-anchor="middle">Behavior 射影</text>
+<text x="1796.0" y="649.36" font-size="19" font-weight="400" text-anchor="middle">48 → 32  /  tanh・L2正規化</text>
+<polyline points="1580,546 1614,546 1614,506 1645,506" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="1614,546 1614,627 1645,627" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="1614" cy="546" r="5" fill="#242424"/>
+<rect x="2000" y="441" width="259" height="254" fill="white" stroke="#242424" stroke-width="2.7"/>
+<rect x="2018" y="463" width="223" height="87" fill="white" stroke="#242424" stroke-width="2.7"/>
+<text x="2129.5" y="502.72" font-size="27" font-weight="700" text-anchor="middle">Place Map</text>
+<text x="2129.5" y="529.72" font-size="21" font-weight="400" text-anchor="middle">拠点ID候補</text>
+<rect x="2018" y="584" width="223" height="87" fill="white" stroke="#242424" stroke-width="2.7"/>
+<text x="2129.5" y="623.0" font-size="25" font-weight="700" text-anchor="middle">Behavior Map</text>
+<text x="2129.5" y="650.0" font-size="21" font-weight="400" text-anchor="middle">行動ID候補</text>
+<polyline points="1947,506 2018,506" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="1947,627 2018,627" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="2000" y="749" width="259" height="119" fill="white" stroke="#242424" stroke-width="2.7"/>
+<text x="2129.5" y="791.22" font-size="27" font-weight="700" text-anchor="middle">本人に確認</text>
+<text x="2129.5" y="818.22" font-size="21" font-weight="400" text-anchor="middle">キーボード上</text>
+<text x="2129.5" y="845.22" font-size="21" font-weight="400" text-anchor="middle">軸別の確認・訂正</text>
+<polyline points="2130,695 2130,749" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1210" y="157" width="450" height="103" fill="white" stroke="#242424" stroke-width="2.7"/>
+<text x="1435.0" y="190.86" font-size="26" font-weight="700" text-anchor="middle">過去の主観回答（現在）</text>
+<text x="1435.0" y="217.86" font-size="21" font-weight="400" text-anchor="middle">4群×（5平均＋5マスク）＝40</text>
+<text x="1435.0" y="244.86" font-size="21" font-weight="400" text-anchor="middle">共有Linear 40 → 48</text>
+<rect x="1210" y="319" width="450" height="88" fill="white" stroke="#242424" stroke-width="2.7"/>
+<text x="1435.0" y="358.72" font-size="27" font-weight="700" text-anchor="middle">C ＋ 現在の履歴表現</text>
+<text x="1435.0" y="386.72" font-size="22" font-weight="400" text-anchor="middle">48 → 5  /  1＋4 × sigmoid</text>
+<polyline points="1435,260 1435,319" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="1395,486 1395,407" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1360" y="459" font-size="22" font-weight="400" text-anchor="middle">C</text>
+<rect x="1740" y="319" width="519" height="88" fill="white" stroke="#242424" stroke-width="2.7"/>
+<text x="1999.5" y="359.44" font-size="29" font-weight="700" text-anchor="middle">現在5尺度</text>
+<text x="1999.5" y="387.44" font-size="22" font-weight="400" text-anchor="middle">気分・疲労・ストレス・集中度・眠気</text>
+<polyline points="1660,363 1740,363" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1210" y="1000" width="450" height="103" fill="white" stroke="#242424" stroke-width="2.7"/>
+<text x="1435.0" y="1033.86" font-size="26" font-weight="700" text-anchor="middle">過去の主観回答（日次）</text>
+<text x="1435.0" y="1060.86" font-size="21" font-weight="400" text-anchor="middle">4群×（5平均＋5マスク）＝40</text>
+<text x="1435.0" y="1087.86" font-size="21" font-weight="400" text-anchor="middle">共有Linear 40 → 48</text>
+<rect x="1210" y="876" width="450" height="88" fill="white" stroke="#242424" stroke-width="2.7"/>
+<text x="1435.0" y="915.72" font-size="27" font-weight="700" text-anchor="middle">D ＋ 日次の履歴表現</text>
+<text x="1435.0" y="943.72" font-size="22" font-weight="400" text-anchor="middle">48 → 5  /  1＋4 × sigmoid</text>
+<polyline points="1435,1000 1435,964" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="1395,818 1395,876" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1360" y="854" font-size="22" font-weight="400" text-anchor="middle">D</text>
+<rect x="1740" y="936" width="519" height="88" fill="white" stroke="#242424" stroke-width="2.7"/>
+<text x="1999.5" y="976.44" font-size="29" font-weight="700" text-anchor="middle">日次5尺度</text>
+<text x="1999.5" y="1004.44" font-size="22" font-weight="400" text-anchor="middle">気分・疲労・ストレス・集中度・眠気</text>
+<polyline points="1660,920 1698,920 1698,980 1740,980" fill="none" stroke="#242424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="65" y="1151" font-size="22" font-weight="400" text-anchor="start">※ 先行27日は各24時間区間から直接集約。h,c は推論窓内で使用し、推論時刻間では継承しない。</text>
+</svg>
